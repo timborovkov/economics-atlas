@@ -68,3 +68,4 @@
 @media(min-width:1101px){.card.test{grid-template:none/auto 1fr;align-items:end;gap:28px;padding:20px 32px 0}.card.test .art{width:230px;margin:0}.card.test>div{align-self:center;padding-bottom:20px}}
 .routes .th.pt svg.art{width:100%;height:auto}
 .dhead .hits:empty{display:none}.dhead .az+.hits{margin:0}
+.ga{padding-block:20px 28px;font-size:var(--s);color:var(--soft)}

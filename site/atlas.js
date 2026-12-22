@@ -108,7 +108,7 @@ $('recap').querySelector('[data-news]').addEventListener('click', e => { e.preve
 /* ---------------------------------------------------------------- One plate at a time */
 let now = ''; const ARROW = '<svg viewBox="0 0 18 18" aria-hidden="true"><path d="M2 9H15M9 3l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.4"/></svg>';
 function show(id, top = true) {
-  if (!sections.some(s => s.id === id)) id = 'home'; if (id === now) return; now = id; sections.forEach(s => { s.hidden = s.id !== id; }); const P = PLATES[id], bar = $('bar');
+  if (!sections.some(s => s.id === id)) id = 'home'; if (id === now) return; now = id; dispatchEvent(new CustomEvent('open-view', { detail: id })); sections.forEach(s => { s.hidden = s.id !== id; }); const P = PLATES[id], bar = $('bar');
   bar.hidden = id === 'home'; $('on').hidden = !P; bar.style.setProperty('--f', P ? FIELDS[P[0]][1] : id === 'recap' ? '#ffd76e' : '#fff');
   const C = P || id === 'home' || id === 'recap' ? null : COURSE.open(id);
   if (P) {

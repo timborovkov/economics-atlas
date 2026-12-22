@@ -27,7 +27,7 @@ The courses:
 - **Places and planet:** trade and development, cities and housing, environment and energy
 - **Strategy and systems:** firms and industry, market design, complexity and networks
 
-It works on phones, in light and dark, and with a keyboard. There is no account and no analytics, and your progress stays in your own browser.
+It works on phones, in light and dark, and with a keyboard. There is no account, and your progress stays in your own browser.
 
 ## Run it
 
@@ -65,6 +65,10 @@ The models are checked against known results. For lessons, the tests render ever
 ### Add a lesson
 
 A lesson is a single object: its graphs, controls, argument and problems. [docs/writing-lessons.md](docs/writing-lessons.md) explains the format and the common mistakes.
+
+## Analytics
+
+The live site uses Google Analytics to count visits and which lessons are opened, with advertising features off. It runs only on `economics-atlas.timb.dev`. To use your own property, change the host name and measurement ID in `site/analytics.js`, or delete the file and its script tag to go without.
 
 ## Limits
 
