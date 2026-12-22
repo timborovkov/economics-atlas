@@ -1,0 +1,16 @@
+/* Scenery: the living sea on the cover map, and the landscape strip in every page header */
+#scenery{position:absolute;left:0;right:0;top:0;overflow:hidden;pointer-events:none;contain:strict}
+#scenery canvas,#scenery>svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+#scenery .wing{transform-box:view-box}
+#scenery .lamp{animation:lamp 7s ease-in-out infinite}
+@keyframes lamp{0%,100%{opacity:.75}50%{opacity:.35}}
+.band{position:relative;overflow:hidden}
+.band .in{position:relative;z-index:1}
+.band .strip{position:absolute;left:0;bottom:0;width:100%;height:100%;display:block;pointer-events:none}
+.strip .sk{stroke:#10243c;stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+.strip .sf{stroke:none}
+.strip .sl{stroke:#10243c;stroke-width:2;fill:none;stroke-linecap:round;stroke-linejoin:round;stroke-opacity:.42}
+/* phones: a little ground under the words for one or two small things to stand on */
+.strip .tiny .sk{stroke-width:2.4}
+@media(max-width:600px){.band .strip{display:block}section>.band>.in{padding-bottom:42px}}
+@media(prefers-reduced-motion:reduce){#scenery .lamp{animation:none}}

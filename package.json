@@ -1,0 +1,14 @@
+{
+  "name": "economics-atlas",
+  "version": "1.0.0",
+  "private": true,
+  "description": "A visual atlas of economics: 29 live simulations and 140 lessons",
+  "license": "MIT",
+  "scripts": {
+    "start": "python3 -m http.server 8080 --directory site",
+    "test": "node test/all.js"
+  },
+  "devDependencies": {
+    "katex": "0.16.9"
+  }
+}
