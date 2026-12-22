@@ -7,7 +7,7 @@ let done = {}; const read = () => { try { done = JSON.parse(localStorage.getItem
 const art = (id, c) => typeof ART === 'undefined' ? '' : ART.svg('at-' + id, c), pic = id => `pics/${id}-${rgb('--bg')[0] < 100 ? 'd' : 'l'}.webp`, tint = id => `--f:${FIELDS[PLATES[id][0]][1]}`, card = (id, why) => `<a class="card" data-go="${id}" href="#${id}" style="${tint(id)}">${art(id) ? `<div class="th pt">${art(id)}</div>` : `<img src="${pic(id)}" data-pic="${id}" alt="" loading="lazy" width="640" height="400">`}<span><b>${PLATES[id][1]}</b>${why || q(id)}</span></a>`;
 const peek = id => { routes(id); const e = $('peek'), [x, y] = MAP.spots[id], W = $('map').clientWidth, H = $('map').clientHeight; e.style.cssText = tint(id); e.querySelector('img').src = pic(id); e.querySelector('span').textContent = q(id); e.hidden = false; e.style.left = (x + 60 + 270 < W ? x + 60 : x - 60 - 270) + 'px'; e.style.top = Math.max(10, Math.min(H - e.offsetHeight - 16, y - 90)) + 'px'; }, unpeek = () => { $('peek').hidden = true; routes(null); };
 $('places').addEventListener('pointerover', e => { const a = e.target.closest('.place'); if (a && e.pointerType === 'mouse') peek(a.id.slice(3)); }); $('places').addEventListener('pointerout', e => { if (e.pointerType === 'mouse' && e.target.closest('.place')) unpeek(); });
-$('places').addEventListener('focusin', e => { if (e.target.matches(':focus-visible')) peek(e.target.id.slice(3)); }); $('places').addEventListener('focusout', unpeek);
+$('places').addEventListener('focusin', e => { if (e.target.matches('.place:focus-visible')) peek(e.target.id.slice(3)); }); $('places').addEventListener('focusout', unpeek);
 $('index').innerHTML = ids.map(id => card(id)).join('') + '<a class="card test" href="#recap">' + art('recap') + '<div><b>Test yourself</b><span>21 headlines. Which idea is behind each one?</span></div></a>';
 redraws.push(() => document.querySelectorAll('[data-pic]').forEach(e => { const u = pic(e.dataset.pic); if (e.getAttribute('src') !== u) e.src = u; }));
 ids.forEach(id => $(id).style.setProperty('--f', FIELDS[PLATES[id][0]][1])); ids.forEach(id => $(id).querySelector('.band .in').insertAdjacentHTML('beforeend', art(id, 'live') || `<svg viewBox="0 0 40 40" aria-hidden="true">${PLATES[id][4]}</svg>`));
@@ -22,8 +22,10 @@ let now = ''; const ARROW = '<svg viewBox="0 0 18 18" aria-hidden="true"><path d
 const has = id => sections.some(s => s.id === id), root = document.documentElement, HOME = document.title, NAME = 'Economics atlas';
 /* lessons that build on a place; they arrive after the map does */
 const deeper = id => { const deep = COURSE.all.filter(l => l.see?.includes(id)).map(l => [l.see.indexOf(id) - 3 * new RegExp(id.slice(0, 4), 'i').test(l.name + l.title + l.blurb), l]).sort((a, b) => a[0] - b[0]).map(q => q[1]).slice(0, 6); if (deep.length) $('on').querySelector('.in').insertAdjacentHTML('beforeend', `<h2 style="margin-top:28px">Dive deeper</h2><div class="les n4" style="margin-top:18px">${deep.slice(0, 4).map(l => COURSE.card(l)).join('')}</div>`); };
-function show(id, top = true) {
-  if (!has(id) && !full && /^(degree|words|exam-.+|[a-z]{2}-.+)$/.test(id)) { now = ''; root.classList.add('opening'); return; } /* a lesson that is still on its way */
+/* #deeper-finance opens the courses at finance; #degree is the old name of #deeper */
+let homeY = 0; const show = (id, top = true) => { const part = id.match(/^deeper-(\w+)$/)?.[1]; if (id === 'degree') try { history.replaceState(null, '', '#deeper'); } catch {} if (part || id === 'degree') id = 'deeper'; if (now === 'home' && id !== 'home') homeY = scrollY; page(id, top); if (part && now === 'deeper') COURSE.jump(part); };
+function page(id, top) {
+  if (!has(id) && !full && /^(deeper|words|exam-.+|[a-z]{2}-.+)$/.test(id)) { now = ''; root.classList.add('opening'); return; } /* a lesson that is still on its way */
   root.classList.remove('opening');
   if (!has(id)) id = 'home'; if (id === now) return; now = id; sections.forEach(s => { s.hidden = s.id !== id; }); const P = PLATES[id], bar = $('bar');
   bar.hidden = id === 'home'; $('on').hidden = !P; bar.style.setProperty('--f', P ? FIELDS[P[0]][1] : id === 'recap' ? '#ffd76e' : '#fff');
@@ -40,14 +42,14 @@ function show(id, top = true) {
     const cur = $('tabs').querySelector('[aria-current]'); $('tabs').scrollLeft = cur ? cur.offsetLeft - $('tabs').offsetLeft - $('tabs').clientWidth / 2 + cur.offsetWidth / 2 : 0;
   } else { $('tabs').innerHTML = '<b>Test yourself</b>'; $('next').hidden = true; }
   const head = id !== 'home' && $(id).querySelector('h1,h2')?.textContent; document.title = head ? head + ' | ' + NAME : HOME; dispatchEvent(new CustomEvent('open-view', { detail: id }));
-  if (top) scrollTo(0, 0); if (id === 'home') { lay(); mark(); } requestAnimationFrame(() => { dispatchEvent(new Event('resize')); redraws.forEach(f => { try { f(); } catch {} }); });
+  if (top) scrollTo({ top: 0, behavior: 'instant' }); if (id === 'home') { lay(); mark(); } requestAnimationFrame(() => { dispatchEvent(new Event('resize')); redraws.forEach(f => { try { f(); } catch {} }); });
 }
 const mark = EMAPI.mark = () => { read(); const n = ids.filter(i => i in done).length; ids.forEach(i => $('at-' + i).classList.toggle('done', i in done)); document.querySelectorAll('#index [data-go]').forEach(a => a.classList.toggle('done', a.getAttribute('href').slice(1) in done)); $('been').textContent = n ? `${n} of ${ids.length} places visited` : `${ids.length} places to visit`; };
 const from = () => { let h = ''; try { h = location.hash.slice(1); } catch {} return h || 'home'; };
 document.addEventListener('click', e => { const a = e.target.closest('a[href^="#"]'); if (!a || e.metaKey || e.ctrlKey) return; e.preventDefault(); const id = a.getAttribute('href').slice(1), go = () => { show(id); try { history.pushState(null, '', '#' + id); } catch {} }, m = $('map');
-  if (now !== 'home' || !a.matches('.place') || still) return go();
-  if (m.dataset.fly) return; m.dataset.fly = 1; unpeek(); const [x, y] = MAP.spots[id]; m.style.transformOrigin = `${x}px ${y}px`; const f = m.animate([{ transform: 'scale(1)' }, { transform: 'scale(7)', opacity: 1, offset: 0.8 }, { transform: 'scale(9)', opacity: 0 }], { duration: 420, easing: 'cubic-bezier(.6,0,.8,.4)' }); f.onfinish = f.oncancel = () => { delete m.dataset.fly; go(); }; });
-addEventListener('popstate', () => show(from())); addEventListener('hashchange', () => show(from()));
+  if (now !== 'home' || !a.matches('.place,.stn,.far') || still) return go();
+  if (m.dataset.fly) return; m.dataset.fly = 1; unpeek(); const mr = m.getBoundingClientRect(), ar = a.getBoundingClientRect(), x = ar.left + ar.width / 2 - mr.left, y = ar.top + 26 - mr.top; m.style.transformOrigin = `${x}px ${y}px`; const f = m.animate([{ transform: 'scale(1)' }, { transform: 'scale(7)', opacity: 1, offset: 0.8 }, { transform: 'scale(9)', opacity: 0 }], { duration: 420, easing: 'cubic-bezier(.6,0,.8,.4)' }); f.onfinish = f.oncancel = () => { delete m.dataset.fly; go(); }; });
+addEventListener('popstate', () => { const y = homeY; show(from()); if (now === 'home') scrollTo({ top: y, behavior: 'instant' }); }); addEventListener('hashchange', () => show(from()));
 addEventListener('resize', () => { if (now === 'home') lay(); }); redraws.push(() => { if (now === 'home') lay(); });
 MAP.ready = true; show(from(), false); mark();
 /* the lessons come last, in the background, so that the map never waits for them */

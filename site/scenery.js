@@ -94,8 +94,8 @@ function chart() {
   /* words and the compass keep still water around them */
   const quiet = new Float32Array(gw * gh), o = box.getBoundingClientRect(), k = o.width ? W / o.width : 1; const words = [];
   const lines = e => { const r = document.createRange(); r.selectNodeContents(e); return [...r.getClientRects()]; };
-  for (const e of document.querySelectorAll('#title h1,#title p,#places .isle,#places .place')) for (const r of e.matches('.place') ? [e.getBoundingClientRect()] : lines(e)) if (r.width) words.push([(r.left - o.left) * k - 12, (r.top - o.top) * k - 8, (r.right - o.left) * k + 12, (r.bottom - o.top) * k + 8]);
-  if (m.wide) words.push([W - 146, H - 156, W - 38, H - 34]);
+  for (const e of document.querySelectorAll('#title h1,#title p,#places .isle,#ice .far,#ice p,#places .place,#places .stn')) for (const r of e.matches('.place,.stn') ? [e.getBoundingClientRect()] : lines(e)) if (r.width) words.push([(r.left - o.left) * k - 12, (r.top - o.top) * k - 8, (r.right - o.left) * k + 12, (r.bottom - o.top) * k + 8]);
+  if (m.wide) words.push([W - 146, m.base - 156, W - 38, m.base - 34]);
   for (const [x0, y0, x1, y1] of words) for (let y = Math.max(0, y0 / C | 0); y <= Math.min(gh - 1, y1 / C | 0); y++) for (let x = Math.max(0, x0 / C | 0); x <= Math.min(gw - 1, x1 / C | 0); x++) quiet[y * gw + x] = 1;
   const room = new Float32Array(gw * gh); for (let i = 0; i < room.length; i++) room[i] = quiet[i] ? 0 : 1e4; pass(room);
   for (let y = 0; y < gh; y++) for (let x = 0; x < gw; x++) { const i = y * gw + x; room[i] = Math.min(d[i], room[i], x * C, y * C, (gw - 1 - x) * C, (gh - 1 - y) * C); }
@@ -154,7 +154,7 @@ function whale(p, hold) {
 /* ---- the clock */
 function size() { if (!gl || !M) return; const { W, H } = M, want = Math.min(devicePixelRatio || 1, 1.5) * quality, px = Math.min(want, 4096 / Math.max(W, H)); cv.width = Math.round(W * px); cv.height = Math.round(H * px); gl.viewport(0, 0, cv.width, cv.height); cv._px = cv.width / W; }
 function paint() {
-  if (!gl || !field) return; const { H, W } = M, px = cv._px; let a = 0, b = H; if (H > 1000 && !calmly.matches) { const r = box.getBoundingClientRect(); a = clamp(-r.top - 160, 0, H); b = clamp(innerHeight - r.top + 160, 0, H); if (b <= a) return; }
+  if (!gl || !field) return; const { H, W } = M, px = cv._px; let a = 0, b = H; if (H > 1000 && !calmly.matches && skip < 9) { const r = box.getBoundingClientRect(); a = clamp(-r.top - 160, 0, H); b = clamp(innerHeight - r.top + 160, 0, H); if (b <= a) return; }
   gl.scissor(0, Math.floor((H - b) * px), cv.width, Math.ceil((b - a) * px)); gl.uniform2f(U.size, W, H); gl.uniform1f(U.px, px); gl.uniform1f(U.t, clock); gl.uniform1f(U.night, M.night ? 1 : 0); gl.uniform3f(U.moon, ...moon); gl.uniform3f(U.lamp, ...lamp); gl.drawArrays(gl.TRIANGLES, 0, 3);
 }
 function still1() { paint(); if (calmly.matches && pools.length) { whale(pools[0], true); if (!M.night && pools[1]) flock([pools[1][0] + 49, pools[1][1]]); } }
@@ -164,7 +164,7 @@ let nextGull = 45, nextWhale = 52, whales = 0, flip = 0;
 function tick(now) {
   if (!running) return; raf = requestAnimationFrame(tick); const dt = last ? now - last : 16; last = now; if (dt < 200) { clock += dt / 1000; slow += dt; count++; }
   /* the water moves slowly, so it is drawn every other frame; a tired machine gets a coarser sea, then a slower one, then a painted one */
-  if (count === 45) { const mean = slow / 45; if (mean > 21 && skip < 9 && !api.keep) { if (quality > 0.7) { quality = 0.67; size(); } else if (skip < 2) skip++; else if (mean > 40) skip = 9; } slow = count = 0; }
+  if (count === 45) { const mean = slow / 45; if (mean > 21 && skip < 9 && !api.keep) { if (quality > 0.7) { quality = 0.67; size(); } else if (skip < 2) skip++; else if (mean > 40) { skip = 9; paint(); /* once, all of it, as it stops here */ } } slow = count = 0; }
   if (skip < 9 && flip++ % (skip + 1) === 0) paint();
   if (clock > nextGull && !M.night) { flock(); nextGull = clock + 38 + Math.random() * 25; }
   if (clock > nextWhale && pools.length) { whale(pools[whales++ % pools.length]); nextWhale = clock + 30 + Math.random() * 25; }

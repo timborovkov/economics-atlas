@@ -149,31 +149,31 @@ const thumb = (l, w, h) => pic(l.id) ? `<div class="th pt">${pic(l.id)}</div>` :
 const card = l => `<a href="#${l.id}" data-l="${l.id}" class="${doneL(l) ? 'done' : ''}">${thumb(l, 280, 140)}<span><b>${l.name}</b>${l.blurb}</span></a>`;
 COURSE.card = l => card(l).replace('<a ', `<a style="--f:${TRACKS[l.track][1]}" `);
 function index() {
-  const s = $('degree'), T = Object.entries(TRACKS).filter(([t]) => of(t)[0]), nx = last() && !doneL(last()) ? last() : null;
+  const s = $('deeper'), T = Object.entries(TRACKS).filter(([t]) => of(t)[0]), nx = last() && !doneL(last()) ? last() : null;
   const tile = ([t, [n, c]]) => { const L = of(t), k = L.filter(doneL).length; return `<button data-go="${t}" style="--f:${c}"><b>${n}</b><span>${k ? `${k} of ${L.length} finished` : `${L.length} lessons`}</span><i style="width:${100 * k / L.length}%"></i></button>`; };
   const grp = (h, a) => a.length ? `<div class="grp">${h ? `<h3>${h}</h3>` : ''}<div class="les n${a.length % 5 === 0 || (a.length > 5 && a.length % 4 === 1 && a.length % 3) ? 5 : a.length % 3 === 0 ? 3 : 4}">${a.map(card).join('')}</div></div>` : '';
   s.innerHTML = `<div class="in dhead${COURSE.campus ? ' wide' : ''}"><div class="dl"><h1>Dive deeper</h1><p class="lead">The same ideas as the map, now with the graphs you draw in lectures, the maths behind them and problems to solve. ${all.length} lessons in ${num(T.length)} courses. Start with the first four, then choose a field.</p>${nx ? `<a class="btn" href="#${nx.id}">Carry on with ${nx.name}</a>` : `<a class="btn" href="#${all[0].id}">Start with ${all[0].name.toLowerCase()}</a>`}</div><div class="find"><label for="dq">Find a topic</label><input id="dq" type="search" autocomplete="off" placeholder="auction, inflation, regression"><a class="az" href="#words">Look up a word, A to Z</a><p class="hits" role="status"></p></div>
 ${COURSE.campus ? '</div><div class="campus"></div>' : `<div class="route"><p>Start here</p><div>${T.filter(([t]) => FIRST.includes(t)).map(tile).join('')}</div><p>Then choose a field</p><div>${T.filter(([t]) => !FIRST.includes(t)).map(tile).join('')}</div></div></div>`}`
     + T.map(([t, [n, c, d]]) => { const L = of(t), k = L.filter(doneL).length, a = L.filter(l => !l.further), b = L.filter(l => l.further); return `<div class="cs" id="cs-${t}" style="--f:${c}"><div class="in"><div class="hd2"><div><h2 tabindex="-1">${n}</h2><p>${d}${k ? ` ${k} of ${L.length} finished.` : ''}</p></div><a class="btn" href="#exam-${t}">Practice exam${saved.exam?.[t] != null ? `, best ${saved.exam[t]} of 10` : ''}</a></div>${grp('', a)}${grp('Going further', b)}</div></div>`; }).join('');
   const jump = t => { const e = $('cs-' + t); q.value = ''; sift(); e.scrollIntoView({ behavior: still ? 'auto' : 'smooth' }); e.querySelector('h2').focus({ preventScroll: true }); };
-  s.querySelectorAll('[data-go]').forEach(b => b.onclick = () => jump(b.dataset.go));
+  s.querySelectorAll('[data-go]').forEach(b => b.onclick = () => jump(b.dataset.go)); COURSE.jump = t => { const e = $('cs-' + t); if (!e) return; e.scrollIntoView({ behavior: 'instant' }); e.querySelector('h2').focus({ preventScroll: true }); };
   COURSE.campus?.(s.querySelector('.campus'), { tracks: T.map(([t, [n, c]]) => [t, n, c, of(t).length, of(t).filter(doneL).length]), go: jump });
   const q = s.querySelector('#dq'), text = l => (l.name + ' ' + l.blurb + ' ' + l.title + ' ' + l.lead + ' ' + (l.words || '') + ' ' + TRACKS[l.track][0] + ' ' + l.practice.map(p => p.name).join(' ')).toLowerCase().replace(/\\\(|\\\)/g, ''), idx = Object.fromEntries(all.map(l => [l.id, text(l)]));
   const sift = () => { find = q.value; const w = find.toLowerCase().trim().split(/\s+/).filter(Boolean); let n = 0; s.querySelectorAll('[data-l]').forEach(a => { const on = w.every(x => idx[a.dataset.l].includes(x)); a.hidden = !on; n += on; }); s.querySelectorAll('.grp,.cs').forEach(g => g.hidden = !g.querySelector('[data-l]:not([hidden])')); s.querySelector('.hits').textContent = !w.length ? '' : n ? `${n} ${n === 1 ? 'lesson' : 'lessons'}, shown below.` : 'No lesson mentions that. Try a shorter word.'; };
   q.value = find; q.oninput = sift; if (find) sift();
 }
-const on = $('on'); for (const id of ['degree', 'words', ...all.map(l => l.id), ...Object.keys(TRACKS).map(t => 'exam-' + t)]) { const s = document.createElement('section'); s.id = id; s.hidden = true; if (id !== 'degree') { s.className = 'course'; s.style.setProperty('--f', id === 'words' ? '#ffd76e' : TRACKS[id.startsWith('exam-') ? id.slice(5) : all.find(l => l.id === id).track][1]); } on.before(s); }
+const on = $('on'); for (const id of ['deeper', 'words', ...all.map(l => l.id), ...Object.keys(TRACKS).map(t => 'exam-' + t)]) { const s = document.createElement('section'); s.id = id; s.hidden = true; if (id !== 'deeper') { s.className = 'course'; s.style.setProperty('--f', id === 'words' ? '#ffd76e' : TRACKS[id.startsWith('exam-') ? id.slice(5) : all.find(l => l.id === id).track][1]); } on.before(s); }
 /* called by atlas.js when a page opens; returns what the bar needs, or null when the page isn't ours */
 COURSE.open = id => {
-  Object.values(live).forEach(l => l.stop()); if (id === 'degree') { index(); return { f: '#ffffff', tabs: `<b>Dive deeper</b>` + Object.entries(TRACKS).map(([t, [n]]) => of(t)[0] ? `<a href="#${of(t)[0].id}">${n}</a>` : '').join('') }; }
-  if (id === 'words') { words(); return { f: '#ffd76e', tabs: '<a href="#degree"><b>Dive deeper</b></a><a href="#words" aria-current="page">Every word</a>' }; }
+  Object.values(live).forEach(l => l.stop()); if (id === 'deeper') { index(); return { f: '#ffffff', tabs: `<b>Dive deeper</b>` + Object.entries(TRACKS).map(([t, [n]]) => of(t)[0] ? `<a href="#${of(t)[0].id}">${n}</a>` : '').join('') }; }
+  if (id === 'words') { words(); return { f: '#ffd76e', tabs: '<a href="#deeper"><b>Dive deeper</b></a><a href="#words" aria-current="page">Every word</a>' }; }
   const ex = id.startsWith('exam-') && id.slice(5); if (ex && TRACKS[ex]) { exam(ex); return { f: TRACKS[ex][1], tabs: tabs(ex, id) }; }
   const L = all.find(l => l.id === id); if (!L) return null; saved.last = id; keep(); if (!live[id]) build(L); else live[id].paint(); const mates = of(L.track), k = mates.indexOf(L), nx = mates[k + 1];
   const order = Object.keys(TRACKS), t2 = order[order.indexOf(L.track) + 1], up = nx || (t2 && of(t2)[0]);
   const onward = `<div class="on2" style="--f:${TRACKS[(up || L).track][1]}">${up ? `<a href="#${up.id}" class="nx">${thumb(up, 320, 176)}<span><small>${nx ? 'Next lesson' : 'Next course: ' + TRACKS[t2][0]}</small><b>${up.title}</b>${up.blurb}</span></a>` : ''}${nx ? '' : `<a class="btn" href="#exam-${L.track}">Take the practice exam for ${TRACKS[L.track][0].toLowerCase()}</a>`}</div>`;
   return { onward, f: TRACKS[L.track][1], tabs: tabs(L.track, id), next: nx ? ['#' + nx.id, 'Next: ' + nx.name] : ['#exam-' + L.track, 'Practice exam'], see: L.see || [] };
 };
-const tabs = (t, id) => `<a href="#degree"><b>${TRACKS[t][0]}</b></a>` + of(t).map(l => `<a href="#${l.id}"${l.id === id ? ' aria-current="page"' : ''}>${l.name}</a>`).join('') + `<a href="#exam-${t}"${id === 'exam-' + t ? ' aria-current="page"' : ''}>Exam</a>`;
+const tabs = (t, id) => `<a href="#deeper"><b>${TRACKS[t][0]}</b></a>` + of(t).map(l => `<a href="#${l.id}"${l.id === id ? ' aria-current="page"' : ''}>${l.name}</a>`).join('') + `<a href="#exam-${t}"${id === 'exam-' + t ? ' aria-current="page"' : ''}>Exam</a>`;
 COURSE.live = live;
 typeset(document.body);
 };

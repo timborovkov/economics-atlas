@@ -24,6 +24,8 @@ const place = id => { const s = app.match(new RegExp(`<section[^>]*id="${id}">[\
 const places = MAP.ids.map(place), used = new Set(['words']);
 const at = o => { let s = slug(o.title); if (used.has(s)) s += '-' + slug(o.name); if (used.has(s)) throw Error('two pages called ' + s); used.add(s); return 'learn/' + s + '/'; };
 const courses = Object.entries(T).map(([id, [name, colour, about]]) => ({ id, title: name, name, colour, about, lessons: all.filter(l => l.track === id) }));
+if (JSON.stringify(MAP.COURSES) !== JSON.stringify(courses.map(c => [c.id, c.name, c.colour]))) throw Error('COURSES in map.js no longer matches TRACKS in course.js');
+for (const f of ['map.js', 'index.html']) for (const m of read(f).matchAll(/(\d+) lessons/g)) if (+m[1] !== all.length) throw Error(`${f} says ${m[0]}, there are ${all.length}`);
 const P = {}; for (const o of [...courses, ...places, ...all]) P[o.id] = at(o); const courseOf = l => courses.find(c => c.id === l.track);
 
 /* ---- page */

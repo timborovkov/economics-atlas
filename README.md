@@ -1,6 +1,6 @@
 # Economics atlas
 
-Learn economics by playing with it. Start on a drawn map of seven islands, with no economics needed, and dive deeper into full courses with graphs, derivations and exams.
+Learn economics by playing with it. Start on a drawn map of seven islands, with no economics needed. Then sail south to a continent of ice and dive deeper into full courses with graphs, derivations and exams.
 
 **Live at https://economics-atlas.timb.dev**
 
@@ -9,6 +9,8 @@ Learn economics by playing with it. Start on a drawn map of seven islands, with 
 ## What's inside
 
 **The map: 29 small worlds.** Each one asks you to guess first, then lets you run a live simulation to find out: why good used cars vanish from the market, how a new road can make traffic worse, how one bank's failure spreads.
+
+![The south of the map: a continent of ice with a flag for each course](docs/south.webp)
 
 **Dive deeper: 140 lessons in sixteen courses.** Every lesson has graphs you can drag, a step-by-step argument, a worked example, and practice problems with fresh numbers each time and full solutions. Each course ends in an exam, and an A to Z explains more than 600 terms.
 
