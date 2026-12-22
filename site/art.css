@@ -69,3 +69,8 @@
 .routes .th.pt svg.art{width:100%;height:auto}
 .dhead .hits:empty{display:none}.dhead .az+.hits{margin:0}
 .ga{padding-block:20px 28px;font-size:var(--s);color:var(--soft)}
+/* arriving */
+#opening{display:none}.opening .ga{visibility:hidden}.opening #opening{display:grid;place-content:center;justify-items:center;gap:14px;min-height:70vh;font-size:var(--l);color:var(--soft)}.opening section,.opening #on,.opening #bar{display:none!important}
+#routes g{opacity:0}.sailing #routes g{opacity:1;transition:opacity .8s}
+@media(prefers-reduced-motion:no-preference){#mapC,#routes{animation:arrive .5s ease-out both}.place,.isle{animation:arrive .4s ease-out both}.opening #opening{animation:arrive .3s .4s both}#opening svg{animation:rock 2.4s ease-in-out infinite;transform-origin:50% 90%}@keyframes rock{0%,100%{transform:rotate(-5deg)}50%{transform:rotate(5deg) translateY(-3px)}}@keyframes arrive{from{opacity:0}}}
+.ft{display:flex;flex-wrap:wrap;gap:0 22px}.ft a{padding-block:12px;text-underline-offset:3px}

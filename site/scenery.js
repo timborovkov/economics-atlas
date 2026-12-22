@@ -387,6 +387,6 @@ function strip(section) {
 }
 const ro = new ResizeObserver(es => es.forEach(e => e.target.closest('section') && strip(e.target.closest('section')))), watched = new WeakSet();
 const look = s => { const b = s.querySelector(':scope>.band'); if (b && !watched.has(b)) { watched.add(b); ro.observe(b); } if (!s.hidden) { strip(s); setTimeout(strip, 500, s); } };
-const mo = new MutationObserver(ms => new Set(ms.map(m => m.target)).forEach(look)); document.querySelectorAll('section').forEach(s => { if (s.id === 'home') return; mo.observe(s, { attributes: true, attributeFilter: ['hidden', 'style'], childList: true }); look(s); });
+const mo = new MutationObserver(ms => new Set(ms.map(m => m.target)).forEach(look)); const known = new Set(['home']), watch = () => document.querySelectorAll('section').forEach(s => { if (known.has(s.id)) return; known.add(s.id); mo.observe(s, { attributes: true, attributeFilter: ['hidden', 'style'], childList: true }); look(s); }); watch(); addEventListener('courses', watch);
 document.fonts?.ready.then(() => document.querySelectorAll('section:not([hidden])').forEach(look));
 }

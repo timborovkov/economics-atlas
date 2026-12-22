@@ -22,7 +22,7 @@ const work = handlers => {
 };
 /* Heavy work starts when its lesson comes near the screen, not all at once on load. */
 const near = (id, fn) => { const o = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)) { o.disconnect(); fn(); } }, { rootMargin: '600px' }); o.observe($(id)); };
-window.EMAPI = {};
+window.EMAPI ||= {};
 
 
 function sliders(host, defs, change) {

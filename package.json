@@ -6,6 +6,7 @@
   "license": "MIT",
   "scripts": {
     "start": "python3 -m http.server 8080 --directory site",
+    "build": "node tools/build-pages.js",
     "test": "node test/all.js"
   },
   "devDependencies": {

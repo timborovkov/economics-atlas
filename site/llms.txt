@@ -1,0 +1,260 @@
+# Economics atlas
+
+> A free visual guide to economics: 29 live simulations on a drawn map for beginners, and 140 undergraduate-level lessons in 16 courses with graphs, derivations, worked examples, practice problems and exams. Made by Tim Borovkov (https://timb.dev). Open source under MIT: https://github.com/timborovkov/economics-atlas
+
+Each link below is a plain HTML page with the full text of the lesson. The interactive version is linked from its top.
+
+- [All lessons](https://economics-atlas.timb.dev/learn/)
+- [Dictionary of economics terms](https://economics-atlas.timb.dev/learn/words/)
+
+## Simulations for beginners
+
+- [Who decides what a coffee costs?](https://economics-atlas.timb.dev/learn/who-decides-what-a-coffee-costs/): Nobody. Each blue person has a most they would pay. Each red shop has a least it can accept. Shops can’t see any of that. They just nudge the price up when they sell out and down when they don’t.
+- [Why are rival shops always next door?](https://economics-atlas.timb.dev/learn/why-are-rival-shops-always-next-door/): Two ice cream sellers share a 100-metre beach. Same ice cream, same price, so everyone walks to whoever is closest. Each seller can wheel their cart anywhere.
+- [Why trade with someone worse at everything?](https://economics-atlas.timb.dev/learn/why-trade-with-someone-worse-at-everything/): Two islands live on fish and bread, and every meal needs one of each. Swift’s workers are faster at both jobs. So should Swift just make everything itself?
+- [Who looks after what nobody owns?](https://economics-atlas.timb.dev/learn/who-looks-after-what-nobody-owns/): This lake belongs to everyone. If fishing pays, more boats turn up. If it doesn’t, some leave.
+- [If cheating pays, why is anyone honest?](https://economics-atlas.timb.dev/learn/if-cheating-pays-why-is-anyone-honest/): Each dot is a person dealing with their neighbours. Two honest people both do well. A cheat does even better, at the honest one’s expense. After each round, everyone copies whoever nearby did best.
+- [What’s the cheapest way to clear the air?](https://economics-atlas.timb.dev/learn/whats-the-cheapest-way-to-clear-the-air/): Ten factories share one valley, and one sky. Each lets out ten tonnes of smoke a day. Some could stop cheaply, others only at great cost, and the government doesn’t know which is which.
+- [Why do some countries get rich?](https://economics-atlas.timb.dev/learn/why-do-some-countries-get-rich/): Two towns start out the same. One finds slightly better ways of doing things each year than the other. The difference is too small to notice from one year to the next. Now let a century pass.
+- [Why do some people end up with so much more?](https://economics-atlas.timb.dev/learn/why-do-some-people-end-up-with-so-much-more/): Everyone in this world is equally smart and hard-working. The only difference is luck: some years pay well and some don’t. People save in good years in case of bad ones.
+- [Could you run the economy?](https://economics-atlas.timb.dev/learn/could-you-run-the-economy/): A central bank has one big lever: the interest rate. Pull it up and loans cost more, so people spend less and prices cool, but some lose their jobs. Pull it down and the reverse happens.
+- [Why do good times end in a crash?](https://economics-atlas.timb.dev/learn/why-do-good-times-end-in-a-crash/): When profits are good, firms borrow to grow. That creates jobs, and wages rise. Then profits shrink, but the debt is still there. Small swings can fade away.
+- [Where does money come from?](https://economics-atlas.timb.dev/learn/where-does-money-come-from/): Someone pays $100 into a bank. The bank keeps a little and lends out the rest. That gets spent, and whoever receives it pays it into the bank, which lends most of it out again.
+- [Why does losing hurt more than winning feels good?](https://economics-atlas.timb.dev/learn/why-does-losing-hurt-more-than-winning-feels-good/): Finding $100 is nice. Losing $100 ruins your day. That one quirk changes how people invest, bargain and gamble. Here is one market over 40 years, with a red square each time it fell.
+- [Why do we put off what’s good for us?](https://economics-atlas.timb.dev/learn/why-do-we-put-off-whats-good-for-us/): A hundred people work here, and 90 of them want to save for later. The only thing in the way is a dull form. It would take an hour. It could be done any day.
+- [Why do sensible people follow the crowd?](https://economics-atlas.timb.dev/learn/why-do-sensible-people-follow-the-crowd/): Two restaurants open on the same street, and one is better. Each person has a private tip, but they can also see where everybody before them went. The dot by each head is their own tip.
+- [Is there such a thing as a free lunch?](https://economics-atlas.timb.dev/learn/is-there-such-a-thing-as-a-free-lunch/): You have $100 to invest for 20 years. Every line below is one possible future. Red ones end up with less than you put in. Start with a single company, then add more.
+- [What is a promise worth?](https://economics-atlas.timb.dev/learn/what-is-a-promise-worth/): “If your share is worth less than $100 in a year, I’ll pay you the difference.” Someone will sell you that promise. To find a fair price, don’t guess the future. Try thousands of them.
+- [Can a winning bet make you poor?](https://economics-atlas.timb.dev/learn/can-a-winning-bet-make-you-poor/): Heads, your money grows by 50%. Tails, it shrinks by 40%. On average each round gains 5%, so you should play as often as you can. Shouldn’t you?
+- [How can one failed bank sink the rest?](https://economics-atlas.timb.dev/learn/how-can-one-failed-bank-sink-the-rest/): Banks lend to each other all day. So when one goes bust, the banks it owes lose money, and some of them go bust too. Sixty banks are below, joined by their loans. Click any one to break it.
+- [Can prices go crazy for no reason at all?](https://economics-atlas.timb.dev/learn/can-prices-go-crazy-for-no-reason-at-all/): Some traders do research on what a share is really worth, which costs money. Others just follow the trend, which is free. Each day, people switch to whichever group has been earning more.
+- [Who decides where cities grow?](https://economics-atlas.timb.dev/learn/who-decides-where-cities-grow/): Nobody does. People move to wherever their pay goes furthest, and firms move to wherever the people are.
+- [Can a mild preference split a city?](https://economics-atlas.timb.dev/learn/can-a-mild-preference-split-a-city/): Two groups live mixed together. Nobody here minds living next to the other group. They only want not to be almost alone. If too few neighbours are like them, they move to a free spot.
+- [Why don’t disasters need a big cause?](https://economics-atlas.timb.dev/learn/why-dont-disasters-need-a-big-cause/): Every square is a firm. It can hold three orders. The fourth makes it pass one on to each of its four neighbours, and that may be too much for them. Orders arrive one by one, all the same.
+- [Can fair trades make an unfair world?](https://economics-atlas.timb.dev/learn/can-fair-trades-make-an-unfair-world/): Two hundred people get $100 each. They meet in pairs and flip a fair coin. Whoever loses pays the other one a fifth of whatever the poorer of the two owns. Bigger bubble, more money.
+- [Why do a few get all the links?](https://economics-atlas.timb.dev/learn/why-do-a-few-get-all-the-links/): A network grows one member at a time, and each newcomer links to two others. It could be websites, airports or firms that supply each other. Newcomers mostly find those who are already well connected.
+- [Can a new road slow everyone down?](https://economics-atlas.timb.dev/learn/can-a-new-road-slow-everyone-down/): Thousands of people drive from home to work. Two routes, each with one wide road and one narrow road that clogs as it fills. Then the city opens a fast shortcut between them.
+- [Why is winning an auction bad news?](https://economics-atlas.timb.dev/learn/why-is-winning-an-auction-bad-news/): A jar of coins goes to the highest bidder. It holds $100, but nobody knows that. Everyone makes an honest guess, some too low and some too high. On average the guesses are about right.
+- [Can the same votes pick three winners?](https://economics-atlas.timb.dev/learn/can-the-same-votes-pick-three-winners/): Seven hundred voters and three candidates, all placed from left to right and top to bottom by what they believe. Everybody prefers whoever stands closest to them. Nobody changes their mind.
+- [Does it pay to ask first?](https://economics-atlas.timb.dev/learn/does-it-pay-to-ask-first/): Fourteen blues and fourteen reds each have a private list, from first choice to last. Pair them badly and some will leave each other for someone better.
+- [Why are good used cars so hard to find?](https://economics-atlas.timb.dev/learn/why-are-good-used-cars-so-hard-to-find/): A hundred owners would each sell their car for a fair price. Every buyer would value it more than its owner does. Everyone could gain.
+
+## Maths for economists
+
+The handful of tools every other course leans on. [Course page](https://economics-atlas.timb.dev/learn/maths-for-economists/)
+
+- [What does one more cost?](https://economics-atlas.timb.dev/learn/what-does-one-more-cost/): Functions, tangents and marginal cost
+- [How do you know you’re at the top?](https://economics-atlas.timb.dev/learn/how-do-you-know-youre-at-the-top/): First and second order conditions
+- [How strongly do buyers respond?](https://economics-atlas.timb.dev/learn/how-strongly-do-buyers-respond/): Logs, revenue and responsiveness
+- [What’s the best you can do on a budget?](https://economics-atlas.timb.dev/learn/whats-the-best-you-can-do-on-a-budget/): The best choice on a fixed budget
+- [What is a dollar in the future worth today?](https://economics-atlas.timb.dev/learn/what-is-a-dollar-in-the-future-worth-today/): Compounding, discounting and bonds
+- [Can two risks be safer than one?](https://economics-atlas.timb.dev/learn/can-two-risks-be-safer-than-one/): Expected value, variance, correlation
+- [What if two things move?](https://economics-atlas.timb.dev/learn/what-if-two-things-move/): Partial derivatives, contours and differentials
+- [What happens to the answer if the world changes?](https://economics-atlas.timb.dev/learn/what-happens-to-the-answer-if-the-world-changes/): Comparative statics, implicit functions
+- [How do you add up something that keeps changing?](https://economics-atlas.timb.dev/learn/how-do-you-add-up-something-that-keeps-changing/): Area, totals, surplus and expected value
+- [How much steel does it take to make steel?](https://economics-atlas.timb.dev/learn/how-much-steel-does-it-take-to-make-steel/): Linear systems, inverses and Leontief
+- [Will it settle down?](https://economics-atlas.timb.dev/learn/will-it-settle-down/): Difference equations, cycles and Bellman
+- [How much should you eat today so that every tomorrow works out?](https://economics-atlas.timb.dev/learn/how-much-should-you-eat-today-so-that-every-tomorrow-works-out/): Optimal control, shadow prices and the saddle path
+
+## Microeconomics
+
+How people and firms choose, and what happens when their choices meet. [Course page](https://economics-atlas.timb.dev/learn/microeconomics/)
+
+- [What does a market price do?](https://economics-atlas.timb.dev/learn/what-does-a-market-price-do/): Equilibrium, shifts and price controls
+- [Who really pays a tax?](https://economics-atlas.timb.dev/learn/who-really-pays-a-tax/): Incidence and deadweight loss
+- [How do you spend a budget well?](https://economics-atlas.timb.dev/learn/how-do-you-spend-a-budget-well/): Budget lines, indifference curves, tangency
+- [Why do we buy less when prices rise?](https://economics-atlas.timb.dev/learn/why-do-we-buy-less-when-prices-rise/): Substitution, income and Giffen goods
+- [What does one more unit cost?](https://economics-atlas.timb.dev/learn/what-does-one-more-unit-cost/): Marginal, average and fixed cost
+- [What does a small firm in a big market do?](https://economics-atlas.timb.dev/learn/what-does-a-small-firm-in-a-big-market-do/): Supply, shutting down and free entry
+- [How does a single seller set a price?](https://economics-atlas.timb.dev/learn/how-does-a-single-seller-set-a-price/): Marginal revenue, power and lost trades
+- [What happens when my best move depends on yours?](https://economics-atlas.timb.dev/learn/what-happens-when-my-best-move-depends-on-yours/): Best replies, dominance and mixing
+- [What do two rivals do to the price?](https://economics-atlas.timb.dev/learn/what-do-two-rivals-do-to-the-price/): Cournot, Bertrand, Stackelberg, collusion
+- [When does the future keep people honest?](https://economics-atlas.timb.dev/learn/when-does-the-future-keep-people-honest/): Repeated games, patience and cartels
+- [How do you get pollution cut at the lowest cost?](https://economics-atlas.timb.dev/learn/how-do-you-get-pollution-cut-at-the-lowest-cost/): Externalities, pollution taxes and permits
+- [Who pays for the streetlight?](https://economics-atlas.timb.dev/learn/who-pays-for-the-streetlight/): Free riding and the Samuelson condition
+- [Why can an insurance market fall apart?](https://economics-atlas.timb.dev/learn/why-can-an-insurance-market-fall-apart/): Expected utility and adverse selection
+- [Why does trade between two people help both?](https://economics-atlas.timb.dev/learn/why-does-trade-between-two-people-help-both/): Edgeworth box, contract curve, welfare theorems
+- [Why do people pay different prices for the same thing?](https://economics-atlas.timb.dev/learn/why-do-people-pay-different-prices-for-the-same-thing/): Group prices, entry fees and perfect pricing
+- [When is a threat worth believing?](https://economics-atlas.timb.dev/learn/when-is-a-threat-worth-believing/): Backward induction and credible threats
+- [How much should you bid?](https://economics-atlas.timb.dev/learn/how-much-should-you-bid/): Best bids, equal revenue, reserve prices
+- [Can a costly certificate prove you’re able?](https://economics-atlas.timb.dev/learn/can-a-costly-certificate-prove-youre-able/): Separating, pooling and single crossing
+- [How do you pay someone you can’t watch?](https://economics-atlas.timb.dev/learn/how-do-you-pay-someone-you-cant-watch/): Moral hazard, bonuses and risk
+
+## Macroeconomics
+
+Whole countries: income, growth, jobs, money and exchange rates. [Course page](https://economics-atlas.timb.dev/learn/macroeconomics/)
+
+- [How do you measure a whole economy?](https://economics-atlas.timb.dev/learn/how-do-you-measure-a-whole-economy/): GDP three ways, real, nominal and price indexes
+- [Can a country save its way to endless growth?](https://economics-atlas.timb.dev/learn/can-a-country-save-its-way-to-endless-growth/): Steady state, golden rule and convergence
+- [How much should you spend today?](https://economics-atlas.timb.dev/learn/how-much-should-you-spend-today/): The Euler equation and permanent income
+- [Can a government spend its way out of a slump?](https://economics-atlas.timb.dev/learn/can-a-government-spend-its-way-out-of-a-slump/): Multiplier, crowding out and the zero bound
+- [Why do some slumps bring inflation?](https://economics-atlas.timb.dev/learn/why-do-some-slumps-bring-inflation/): AD-AS, from the short run to the long run
+- [What does it cost to bring inflation down?](https://economics-atlas.timb.dev/learn/what-does-it-cost-to-bring-inflation-down/): Phillips curve, sacrifice ratio, Taylor rule
+- [How does a central bank steer money?](https://economics-atlas.timb.dev/learn/how-does-a-central-bank-steer-money/): Loans, reserves and the quantity theory
+- [Who loses control when money crosses borders?](https://economics-atlas.timb.dev/learn/who-loses-control-when-money-crosses-borders/): Parity, and Mundell-Fleming fixed or floating
+- [Where does lasting growth come from?](https://economics-atlas.timb.dev/learn/where-does-lasting-growth-come-from/): Romer, Jones, and why the number of people matters
+- [When does government debt run away?](https://economics-atlas.timb.dev/learn/when-does-government-debt-run-away/): Interest minus growth, and what keeps debt steady
+- [Why can’t a central bank just promise low inflation?](https://economics-atlas.timb.dev/learn/why-cant-a-central-bank-just-promise-low-inflation/): Time inconsistency and why central banks are independent
+- [How does a central bank handle a shock?](https://economics-atlas.timb.dev/learn/how-does-a-central-bank-handle-a-shock/): Three equations, two shocks and one interest rate
+- [Can booms and slumps come from technology alone?](https://economics-atlas.timb.dev/learn/can-booms-and-slumps-come-from-technology-alone/): Technology shocks, hours worked, and the evidence
+
+## Statistics and econometrics
+
+How to tell cause from coincidence in data. [Course page](https://economics-atlas.timb.dev/learn/statistics-and-econometrics/)
+
+- [Why can a small sample speak for millions?](https://economics-atlas.timb.dev/learn/why-can-a-small-sample-speak-for-millions/): Sampling and the central limit theorem
+- [Is it a real effect or luck?](https://economics-atlas.timb.dev/learn/is-it-a-real-effect-or-luck/): Intervals, t-tests, p-values and power
+- [Which line fits best?](https://economics-atlas.timb.dev/learn/which-line-fits-best/): Least squares, slope and R squared
+- [What happens when something is missing?](https://economics-atlas.timb.dev/learn/what-happens-when-something-is-missing/): Omitted variables and controls
+- [What would have happened otherwise?](https://economics-atlas.timb.dev/learn/what-would-have-happened-otherwise/): Potential outcomes, selection, experiments
+- [Did the policy work, or would it have happened anyway?](https://economics-atlas.timb.dev/learn/did-the-policy-work-or-would-it-have-happened-anyway/): Difference in differences
+- [Can a lottery reveal a hidden effect?](https://economics-atlas.timb.dev/learn/can-a-lottery-reveal-a-hidden-effect/): Instruments, Wald and weak instruments
+- [What can a cut-off tell you?](https://economics-atlas.timb.dev/learn/what-can-a-cut-off-tell-you/): Regression discontinuity
+- [What is one more year worth?](https://economics-atlas.timb.dev/learn/what-is-one-more-year-worth/): Logs, dummies, interactions, quadratics
+- [How sure are you, really?](https://economics-atlas.timb.dev/learn/how-sure-are-you-really/): Robust and clustered standard errors
+- [Does a higher price sell more coffee?](https://economics-atlas.timb.dev/learn/does-a-higher-price-sell-more-coffee/): Panel data and fixed effects
+- [How do you draw a line through yes and no?](https://economics-atlas.timb.dev/learn/how-do-you-draw-a-line-through-yes-and-no/): Linear probability, logit, marginal effects
+- [Can two strangers look related?](https://economics-atlas.timb.dev/learn/can-two-strangers-look-related/): AR(1), unit roots, spurious regression
+- [Why do small studies find such big effects?](https://economics-atlas.timb.dev/learn/why-do-small-studies-find-such-big-effects/): Power, sample size and the winner’s curse
+- [Which clues should you listen to?](https://economics-atlas.timb.dev/learn/which-clues-should-you-listen-to/): Overfitting, ridge, lasso and cross-validation
+- [What if no single place is a fair comparison?](https://economics-atlas.timb.dev/learn/what-if-no-single-place-is-a-fair-comparison/): Synthetic control and placebo tests
+
+## Finance
+
+What risk is worth, and how shares, bonds and options get their prices. [Course page](https://economics-atlas.timb.dev/learn/finance/)
+
+- [What is the best way to take a risk?](https://economics-atlas.timb.dev/learn/what-is-the-best-way-to-take-a-risk/): Efficient frontier, tangency and Sharpe ratio
+- [Why should a wild share pay you no more?](https://economics-atlas.timb.dev/learn/why-should-a-wild-share-pay-you-no-more/): Beta, the CAPM and the security market line
+- [How can the safest loan lose a third of its value?](https://economics-atlas.timb.dev/learn/how-can-the-safest-loan-lose-a-third-of-its-value/): Yields, forward rates, duration, price risk
+- [If the news is good, why is it too late to buy?](https://economics-atlas.timb.dev/learn/if-the-news-is-good-why-is-it-too-late-to-buy/): Dividends, growth, P/E and efficient markets
+- [How do you price a right you may never use?](https://economics-atlas.timb.dev/learn/how-do-you-price-a-right-you-may-never-use/): Payoffs, parity, binomial and Black-Scholes
+- [Does it matter how a firm is paid for?](https://economics-atlas.timb.dev/learn/does-it-matter-how-a-firm-is-paid-for/): Modigliani-Miller, leverage, tax, bankruptcy
+- [Can anyone beat the market?](https://economics-atlas.timb.dev/learn/can-anyone-beat-the-market/): Efficient markets, luck, fees, paid research
+- [How can you fix next year’s price today?](https://economics-atlas.timb.dev/learn/how-can-you-fix-next-years-price-today/): Forwards, cost of carry, hedging, basis risk
+- [What does Black-Scholes miss?](https://economics-atlas.timb.dev/learn/what-does-black-scholes-miss/): Black-Scholes, delta hedging and the smile
+- [How bad can a bad day be?](https://economics-atlas.timb.dev/learn/how-bad-can-a-bad-day-be/): Value at risk, expected shortfall, fat tails
+
+## Trade and development
+
+Why countries trade, who gains and loses, and why some places stay poor. [Course page](https://economics-atlas.timb.dev/learn/trade-and-development/)
+
+- [Why trade with someone you beat at everything?](https://economics-atlas.timb.dev/learn/why-trade-with-someone-you-beat-at-everything/): Production frontiers, gains from trade and wages
+- [Trade helps a country. Does it help everyone in it?](https://economics-atlas.timb.dev/learn/trade-helps-a-country-does-it-help-everyone-in-it/): Heckscher-Ohlin, Stolper-Samuelson, specific factors
+- [Can a country gain by taxing its imports?](https://economics-atlas.timb.dev/learn/can-a-country-gain-by-taxing-its-imports/): Who pays, what is lost and the optimal tariff
+- [Why do countries swap cars for cars?](https://economics-atlas.timb.dev/learn/why-do-countries-swap-cars-for-cars/): Why similar countries swap similar goods
+- [Why do countries trade most with their neighbours?](https://economics-atlas.timb.dev/learn/why-do-countries-trade-most-with-their-neighbours/): Size, distance and borders on log scales
+- [Can being poor keep a place poor?](https://economics-atlas.timb.dev/learn/can-being-poor-keep-a-place-poor/): S-shaped growth, tipping points and a big push
+- [Why do so few firms sell abroad?](https://economics-atlas.timb.dev/learn/why-do-so-few-firms-sell-abroad/): Melitz: fixed costs, two cutoffs and reallocation
+- [Who gains when people move to work?](https://economics-atlas.timb.dev/learn/who-gains-when-people-move-to-work/): Gains from migration, who gets them and the evidence
+- [How do you lend to someone with nothing to pledge?](https://economics-atlas.timb.dev/learn/how-do-you-lend-to-someone-with-nothing-to-pledge/): Moral hazard, joint liability and village insurance
+- [Should a bed net be free or cost a dollar?](https://economics-atlas.timb.dev/learn/should-a-bed-net-be-free-or-cost-a-dollar/): Take-up, screening, spillovers and cost per case
+
+## Work, tax and welfare
+
+Jobs, pay, taxes, inequality and what governments should pay for. [Course page](https://economics-atlas.timb.dev/learn/work-tax-and-welfare/)
+
+- [Does higher pay make people work more?](https://economics-atlas.timb.dev/learn/does-higher-pay-make-people-work-more/): Income and substitution effects of a wage
+- [Does a minimum wage cost jobs?](https://economics-atlas.timb.dev/learn/does-a-minimum-wage-cost-jobs/): Monopsony and the minimum wage
+- [Why are people jobless while jobs sit empty?](https://economics-atlas.timb.dev/learn/why-are-people-jobless-while-jobs-sit-empty/): Job flows, matching and the Beveridge curve
+- [Does school pay because it teaches, or because it shows?](https://economics-atlas.timb.dev/learn/does-school-pay-because-it-teaches-or-because-it-shows/): Return to schooling, Mincer and signalling
+- [How high can a top tax rate go?](https://economics-atlas.timb.dev/learn/how-high-can-a-top-tax-rate-go/): Marginal rates, the Laffer curve and fairness
+- [How unequal is too unequal?](https://economics-atlas.timb.dev/learn/how-unequal-is-too-unequal/): Lorenz curve, Gini, poverty and fairness
+- [Why might health insurers lose their healthiest customers?](https://economics-atlas.timb.dev/learn/why-might-health-insurers-lose-their-healthiest-customers/): Adverse selection, death spirals, mandates, moral hazard
+- [Who should pay for your old age?](https://economics-atlas.timb.dev/learn/who-should-pay-for-your-old-age/): Pay-as-you-go or savings, ageing, and the switch between
+- [How can we tell if a pay gap is unfair?](https://economics-atlas.timb.dev/learn/how-can-we-tell-if-a-pay-gap-is-unfair/): Taste, statistics, decomposition and audit studies
+- [Do machines take jobs or make them?](https://economics-atlas.timb.dev/learn/do-machines-take-jobs-or-make-them/): Displacement, productivity, new tasks and the wage share
+
+## Behavioural economics
+
+What changes when people are fair, forgetful, hopeful and in a hurry. [Course page](https://economics-atlas.timb.dev/learn/behavioural-economics/)
+
+- [Why does a loss hurt more than a gain pleases?](https://economics-atlas.timb.dev/learn/why-does-a-loss-hurt-more-than-a-gain-pleases/): Prospect theory against expected utility
+- [Why do good plans fail on the day?](https://economics-atlas.timb.dev/learn/why-do-good-plans-fail-on-the-day/): Present bias, naivety and commitment
+- [Why turn down free money?](https://economics-atlas.timb.dev/learn/why-turn-down-free-money/): Ultimatum, dictator and inequity aversion
+- [You test positive. How worried should you be?](https://economics-atlas.timb.dev/learn/you-test-positive-how-worried-should-you-be/): Bayes, base rates and following the crowd
+- [How many steps ahead do others think?](https://economics-atlas.timb.dev/learn/how-many-steps-ahead-do-others-think/): Beauty contests, level-k and noisy choice
+- [Why does the box you never tick decide so much?](https://economics-atlas.timb.dev/learn/why-does-the-box-you-never-tick-decide-so-much/): Defaults, putting things off, forced choice
+- [Who pays for the low price?](https://economics-atlas.timb.dev/learn/who-pays-for-the-low-price/): Salience, shrouded add-ons and who pays for whom
+- [When you are 90% sure, how often are you right?](https://economics-atlas.timb.dev/learn/when-you-are-90-sure-how-often-are-you-right/): Calibration, excess trading and excess entry
+- [When is a crowd wise, and when is it a herd?](https://economics-atlas.timb.dev/learn/when-is-a-crowd-wise-and-when-is-it-a-herd/): Cascades by Bayes, fragile herds, wise crowds
+
+## Firms and industry
+
+How firms compete, merge, invent and build platforms, and when to step in. [Course page](https://economics-atlas.timb.dev/learn/firms-and-industry/)
+
+- [Why do rivals crowd together, or keep apart?](https://economics-atlas.timb.dev/learn/why-do-rivals-crowd-together-or-keep-apart/): Hotelling, differentiation and softer prices
+- [Should two rivals be allowed to become one?](https://economics-atlas.timb.dev/learn/should-two-rivals-be-allowed-to-become-one/): Market power, cost savings, HHI, merger paradox
+- [What happens when two monopolists stand in a row?](https://economics-atlas.timb.dev/learn/what-happens-when-two-monopolists-stand-in-a-row/): Double markups, integration, two-part contracts
+- [Why do some networks take off and others die?](https://economics-atlas.timb.dev/learn/why-do-some-networks-take-off-and-others-die/): Tipping, critical mass and two-sided prices
+- [Who has the most to gain from a new idea?](https://economics-atlas.timb.dev/learn/who-has-the-most-to-gain-from-a-new-idea/): Arrow’s effect, patent length, creative destruction
+
+## Money, banks and crises
+
+Why banks are fragile, how booms turn to busts and what a rescue does. [Course page](https://economics-atlas.timb.dev/learn/money-banks-and-crises/)
+
+- [Can a healthy bank die of fear?](https://economics-atlas.timb.dev/learn/can-a-healthy-bank-die-of-fear/): Diamond-Dybvig: insurance, panic and guarantees
+- [Why would a bank refuse someone who offers to pay more?](https://economics-atlas.timb.dev/learn/why-would-a-bank-refuse-someone-who-offers-to-pay-more/): Stiglitz-Weiss, hidden risk and collateral
+- [How does a small loss turn into a crash?](https://economics-atlas.timb.dev/learn/how-does-a-small-loss-turn-into-a-crash/): Leverage, capital ratios and fire sales
+- [Can it be sensible to buy something overpriced?](https://economics-atlas.timb.dev/learn/can-it-be-sensible-to-buy-something-overpriced/): Fundamental value, resale and why few see it
+- [Why do fixed exchange rates end in a single day?](https://economics-atlas.timb.dev/learn/why-do-fixed-exchange-rates-end-in-a-single-day/): Reserves, speculative attacks and broken pegs
+
+## Environment and energy
+
+Climate, fish, oil and power, and what it takes to price the future. [Course page](https://economics-atlas.timb.dev/learn/environment-and-energy/)
+
+- [How much should we care about harm in 200 years?](https://economics-atlas.timb.dev/learn/how-much-should-we-care-about-harm-in-200-years/): The Ramsey rule, Stern, Nordhaus and climate harm
+- [Should we fix the price of pollution or the amount?](https://economics-atlas.timb.dev/learn/should-we-fix-the-price-of-pollution-or-the-amount/): Prices versus quantities when costs are uncertain
+- [How fast should we use something that runs out?](https://economics-atlas.timb.dev/learn/how-fast-should-we-use-something-that-runs-out/): Hotelling’s rule, scarcity rent and the backstop
+- [Why do we fish until it no longer pays?](https://economics-atlas.timb.dev/learn/why-do-we-fish-until-it-no-longer-pays/): Logistic growth, open access and the sole owner
+- [Why is electricity free at noon and dear at seven?](https://economics-atlas.timb.dev/learn/why-is-electricity-free-at-noon-and-dear-at-seven/): Merit order, wind and sun, peaks and storage
+- [How do you put a price on something nobody sells?](https://economics-atlas.timb.dev/learn/how-do-you-put-a-price-on-something-nobody-sells/): Travel cost, house prices, surveys and cost-benefit
+
+## Economic history
+
+How the world grew rich, and what went wrong along the way. [Course page](https://economics-atlas.timb.dev/learn/economic-history/)
+
+- [Why did better farming make more people, not richer ones?](https://economics-atlas.timb.dev/learn/why-did-better-farming-make-more-people-not-richer-ones/): Births, deaths, wages and the Black Death
+- [Why did machines pay in Britain first?](https://economics-atlas.timb.dev/learn/why-did-machines-pay-in-britain-first/): Growth accounting, dear labour and cheap coal
+- [Do poor countries catch up?](https://economics-atlas.timb.dev/learn/do-poor-countries-catch-up/): Divergence, convergence and why nobody agrees
+- [Why did leaving gold help end the slump?](https://economics-atlas.timb.dev/learn/why-did-leaving-gold-help-end-the-slump/): Money, deflation and leaving gold
+- [How does money die, and how is it brought back?](https://economics-atlas.timb.dev/learn/how-does-money-die-and-how-is-it-brought-back/): The inflation tax, and how Germany’s ended
+
+## Cities and housing
+
+Why land is dear in the middle, why cities grow, and what keeps homes scarce. [Course page](https://economics-atlas.timb.dev/learn/who-decides-where-cities-grow/)
+
+- [Why is land so dear in the middle?](https://economics-atlas.timb.dev/learn/why-is-land-so-dear-in-the-middle/): Bid rent, commuting and the shape of a city
+- [If the city is too big, why doesn’t anyone leave?](https://economics-atlas.timb.dev/learn/if-the-city-is-too-big-why-doesnt-anyone-leave/): Agglomeration, congestion and why new towns fail
+- [More people want in. Prices or homes: which goes up?](https://economics-atlas.timb.dev/learn/more-people-want-in-prices-or-homes-which-goes-up/): Supply elasticity, height limits and who gains
+- [Does a cap on rents help tenants?](https://economics-atlas.timb.dev/learn/does-a-cap-on-rents-help-tenants/): Sitting tenants, lost homes and the lone landlord
+- [Could the queue vanish without anyone paying more?](https://economics-atlas.timb.dev/learn/could-the-queue-vanish-without-anyone-paying-more/): Vickrey’s bottleneck: queues, timing and tolls
+
+## Politics and power
+
+How votes, lobbies and rulers turn many wishes into one policy. [Course page](https://economics-atlas.timb.dev/learn/politics-and-power/)
+
+- [Why do rival candidates start to sound alike?](https://economics-atlas.timb.dev/learn/why-do-rival-candidates-start-to-sound-alike/): Single-peaked preferences, Black, Downs and turnout
+- [Does it matter who writes the question?](https://economics-atlas.timb.dev/learn/does-it-matter-who-writes-the-question/): Majority cycles, McKelvey, Arrow and the setter model
+- [How can a small group beat a large one?](https://economics-atlas.timb.dev/learn/how-can-a-small-group-beat-a-large-one/): Tullock contests, wasted rents and Olson’s small groups
+- [How much would a majority choose to share?](https://economics-atlas.timb.dev/learn/how-much-would-a-majority-choose-to-share/): Meltzer and Richard: the tax a majority would pick
+- [Why is bribery rare in one office and normal in another?](https://economics-atlas.timb.dev/learn/why-is-bribery-rare-in-one-office-and-normal-in-another/): Becker and Stigler, monitoring, wages and tipping
+
+## Market design
+
+Building rules for schools, kidneys and adverts, where a price alone won’t do. [Course page](https://economics-atlas.timb.dev/learn/market-design/)
+
+- [Can you pair people so that nobody walks away?](https://economics-atlas.timb.dev/learn/can-you-pair-people-so-that-nobody-walks-away/): Deferred acceptance, stability, who gains by asking
+- [Should you be honest about the school you want?](https://economics-atlas.timb.dev/learn/should-you-be-honest-about-the-school-you-want/): Boston rule, deferred acceptance, top trading cycles
+- [How can strangers save each other’s relatives?](https://economics-atlas.timb.dev/learn/how-can-strangers-save-each-others-relatives/): Two-way and three-way swaps, chains, bigger pools
+- [What is the most a seller can get?](https://economics-atlas.timb.dev/learn/what-is-the-most-a-seller-can-get/): Virtual values, order statistics, best reserve
+- [What if you paid only for the harm you do?](https://economics-atlas.timb.dev/learn/what-if-you-paid-only-for-the-harm-you-do/): VCG, advert auctions, and why VCG is rare
+
+## Complexity and networks
+
+What many simple people do together that no one of them planned. [Course page](https://economics-atlas.timb.dev/learn/complexity-and-networks/)
+
+- [Why does nothing happen, and then everything?](https://economics-atlas.timb.dev/learn/why-does-nothing-happen-and-then-everything/): Thresholds, stable rest points and sudden change
+- [When does a rumour reach everyone?](https://economics-atlas.timb.dev/learn/when-does-a-rumour-reach-everyone/): Giant clusters, busy friends and who to protect
+- [Why is the biggest one so much bigger?](https://economics-atlas.timb.dev/learn/why-is-the-biggest-one-so-much-bigger/): Power laws, Zipf, Pareto and useless averages
+- [Can a rule with no luck in it be impossible to forecast?](https://economics-atlas.timb.dev/learn/can-a-rule-with-no-luck-in-it-be-impossible-to-forecast/): Period doubling, chaos and the limits of forecasts
+- [What survives when people copy whoever does better?](https://economics-atlas.timb.dev/learn/what-survives-when-people-copy-whoever-does-better/): Copying what works, hawks, doves and basins

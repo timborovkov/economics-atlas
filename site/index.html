@@ -3,12 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Economics atlas</title>
-<meta name="description" content="A drawn map of seven islands, 29 live simulations and 140 lessons that take you from first ideas to higher-level economics. Free and open source.">
+<title>Economics atlas: learn economics by playing with it</title>
+<meta name="description" content="Learn economics by playing with it: a drawn map with 29 live simulations, then 140 lessons with graphs, maths and exams. Free and open source.">
 <link rel="canonical" href="https://economics-atlas.timb.dev/">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
-<meta property="og:type" content="website"><meta property="og:title" content="Economics atlas"><meta property="og:description" content="A drawn map of seven islands, 29 live simulations and 140 lessons that take you from first ideas to higher-level economics. Free and open source."><meta property="og:url" content="https://economics-atlas.timb.dev/"><meta property="og:image" content="https://economics-atlas.timb.dev/og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<meta property="og:type" content="website"><meta property="og:title" content="Economics atlas"><meta property="og:description" content="Learn economics by playing with it: a drawn map with 29 live simulations, then 140 lessons with graphs, maths and exams. Free and open source."><meta property="og:url" content="https://economics-atlas.timb.dev/"><meta property="og:image" content="https://economics-atlas.timb.dev/og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://economics-atlas.timb.dev/#site","name":"Economics atlas","url":"https://economics-atlas.timb.dev/","description":"Learn economics by playing with it: a drawn map with 29 live simulations, then 140 lessons with graphs, maths and exams. Free and open source.","inLanguage":"en","author":{"@type":"Person","name":"Tim Borovkov","url":"https://timb.dev"}},{"@type":"LearningResource","name":"Economics atlas","url":"https://economics-atlas.timb.dev/","image":"https://economics-atlas.timb.dev/og.jpg","about":"Economics","learningResourceType":["Simulation","Lesson","Practice problem"],"educationalLevel":["Beginner","Undergraduate"],"isAccessibleForFree":true,"license":"https://opensource.org/license/mit","inLanguage":"en"}]}</script>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preload" href="map.js" as="script">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css" media="print" onload="this.media='all'">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,400;7..72,600&display=swap">
 <link rel="stylesheet" href="course.css">
 <link rel="stylesheet" href="art.css">
@@ -193,10 +196,13 @@ input[type=range]:hover::-webkit-slider-thumb,input[type=range]:active::-webkit-
 <header id="bar" hidden><div class="in"><a href="#home" id="back">Map</a><nav id="tabs" aria-label="Places on this island"></nav><a id="next" href="#prices"></a></div></header>
 <section id="home">
   <div id="map"><canvas id="mapC" aria-hidden="true"></canvas><svg id="routes" aria-hidden="true"></svg>
-    <div id="title"><h1>Economics atlas</h1><p id="mapSay">Seven islands, 29 small worlds to poke at. Pick one, guess, then watch. Studying it? <a id="up" href="#degree">Go to the higher level</a></p></div>
+    <div id="title"><h1>Economics atlas</h1><p id="mapSay">29 small worlds to poke at. Pick one, guess, then watch. Or <a id="up" href="#degree">dive deeper</a>.</p></div>
     <nav id="places" aria-label="Places on the map"></nav><div id="peek" hidden><img alt=""><span></span></div></div>
-  <div class="in" id="under"><div class="row between"><p class="lead" id="been">29 places to visit</p><span class="row"><a class="btn" href="#degree">Higher level</a><a class="btn" href="#recap">Test yourself with the news</a></span></div><div id="index" class="wall"></div></div>
+  <div class="in" id="under"><div class="row between"><p class="lead" id="been">29 places to visit</p><span class="row"><a class="btn" href="#degree">Dive deeper</a><a class="btn" href="#recap">Test yourself with the news</a></span></div><div id="index" class="wall"></div></div>
 </section>
+<noscript><p class="in"><a href="/learn/">Read all 140 lessons and 29 simulations as plain pages</a>. The map needs JavaScript.</p></noscript>
+<div id="opening" role="status"><svg viewBox="0 0 64 60" width="96" height="90" aria-hidden="true"><path d="M30 8V40L8 40Z" fill="var(--blue)"/><path d="M35 14V40H54Z" fill="currentColor" opacity=".35"/><path d="M4 44H60L52 56H14Z" fill="var(--red)"/></svg><span>Setting sail</span></div>
+<script src="map.js"></script>
 <section hidden="" id="cities"><div class="band"><div class="in"><div class="hi"><h2>Who decides where cities grow?</h2><p class="lead">Nobody does. People move to wherever their pay goes furthest, and firms move to wherever the people are. Start with an almost empty plain, let everyone choose for themselves, and cities build themselves.</p></div></div></div><div class="in"><div class="scene"><div class="L"><div class="pic"><div class="stage"><canvas aria-label="3D map of cities with lorries driving between them. Drag to turn, click to build or knock down a city." id="cityGL"></canvas></div></div><div class="tell"><dl class="figs"><div><dt>Cities</dt><dd id="cN">0</dd></div><div><dt>People living in them</dt><dd id="cU">0%</dd></div></dl></div></div><div class="R"><div class="guess" data-l="cities"></div><div class="knobs"><div class="row"><button aria-pressed="true" id="cBuild">Click to build</button><button aria-pressed="false" id="cRaze">Click to knock down</button></div><div class="row"><button id="cNear">Fly closer</button><button id="cNight">Make it night</button><button id="cPlay">Pause</button><button id="cReset">Start again</button></div><p class="note">Drag the map to turn it. Knock down a city and see who takes its place.</p><div class="ctl" id="cCtl"></div></div></div></div></div><div class="story" data-s="cities"></div><div class="in tail"><div class="learn"><div><h3>In real life</h3><p>Film-makers crowd into Hollywood and tech firms into Silicon Valley, though land there costs a fortune. Workers go where the jobs are, firms go where the workers are, and each makes the other’s choice look smarter.</p></div><div><h3>Words you can now use</h3><dl><div><dt>Agglomeration</dt><dd>Things clustering because being near each other pays off.</dd></div><div><dt>Feedback loop</dt><dd>When a result feeds its own cause: more shops bring more people, who bring more shops.</dd></div><div><dt>Emergence</dt><dd>A pattern nobody designed, made by many small choices.</dd></div></dl></div></div><details><summary>Go deeper: the maths</summary><div class="g2"><div><p>This is Krugman’s core–periphery economy on a 128 by 128 grid, plus a housing cost that stops one city swallowing everyone. Tiny ripples in an even population either fade or grow. The curve shows how fast each size of ripple grows, and its peak sets the city spacing before any city exists. The theory here predicts <b id="cP">0</b> cities on an empty plain. Existing cities resist change, so press “Start again” after moving a slider to compare.</p><div style="margin-top:14px"><div class="eq" data-tex="\begin{aligned}w^{\sigma}&amp;=K*\big[(\mu\lambda w+1-\mu)\,G^{\sigma-1}\big]\\ G^{1-\sigma}&amp;=K*\big[\lambda\,w^{1-\sigma}\big]\\ \dot\lambda&amp;=\lambda\Big(\tfrac{wG^{-\mu}\lambda^{-\psi}}{\text{average}}-1\Big)\end{aligned}"></div></div></div><div><h3>Which ripples grow into cities</h3><div class="ch" id="cDisp"></div></div></div></details></div></section>
 
 <section hidden="" id="prices"><div class="band"><div class="in"><div class="hi"><h2>Who decides what a coffee costs?</h2><p class="lead">Nobody. Each blue person has a most they would pay. Each red shop has a least it can accept. Shops can’t see any of that. They just nudge the price up when they sell out and down when they don’t. Watch where it ends up.</p></div></div></div><div class="in"><div class="scene"><div class="L"><div class="pic"><div class="stage"><canvas aria-label="Buyers and shops arranged by price. Lines join today’s trades." id="market"></canvas></div></div><div class="cap"><div class="key"><span><i class="dot" style="background:var(--blue)"></i>buyers, keenest first</span><span><i class="dot" style="background:var(--red)"></i>shops, cheapest to run first</span><span><i class="dot" style="border:2px solid var(--soft)"></i>hollow: no deal today</span></div></div><div class="tell"><p aria-live="polite" class="say" id="mSay"></p><dl class="figs" id="mFig"></dl></div><div class="more"><div><h3>The average price, day by day</h3><div class="ch" id="mPath"></div></div></div></div><div class="R"><div class="guess" data-l="prices"></div><div class="knobs"><div class="ctl" id="mCtl"></div></div></div></div></div><div class="story" data-s="prices"></div><div class="in tail"><div class="learn"><div><h3>In real life</h3><p>In the 1970s the US limited petrol prices. Petrol did not become easier to get. Drivers queued round the block, because at the low price people wanted more than stations had. Concert tickets priced low sell out in minutes for the same reason, and resellers pocket the difference.</p></div><div><h3>Words you can now use</h3><dl><div><dt>Demand and supply</dt><dd>What people would buy, and what firms would sell, at each price.</dd></div><div><dt>Equilibrium</dt><dd>The price where the two match, so nobody has a reason to change it.</dd></div><div><dt>Shortage</dt><dd>More people want something at today’s price than can get it.</dd></div></dl></div></div><details><summary>Go deeper: the maths</summary><div class="g2"><div><p>Line up the buyers from keenest to least keen and you have drawn a demand curve. Line up the shops from cheapest to dearest and you have a supply curve. The dashed line on the chart is where they cross. Each shop here follows a simple rule of thumb and no one computes the answer, yet the average price lands within a few percent of it.</p></div><div><p class="note">“Value created” adds up, for each cup, what the buyer thought it was worth minus what it cost to make. A price cap or a tax stops some cups that both sides wanted to trade. Economists call that lost value deadweight loss. A tax also raises money, which can be worth more than the loss.</p></div></div></details></div></section>
@@ -310,8 +316,9 @@ input[type=range]:hover::-webkit-slider-thumb,input[type=range]:active::-webkit-
   </details>
 </div></section>
 <div id="on" hidden></div>
-<footer class="in ga"><p>This site uses Google Analytics cookies to count visits. Advertising features are off.</p></footer>
+<footer class="in ga"><p class="ft"><a href="/learn/">All lessons as plain pages</a><a href="/learn/words/">Every word, A to Z</a><a href="https://github.com/timborovkov/economics-atlas">Source on GitHub</a></p><p>This site uses Google Analytics cookies to count visits. Advertising features are off.</p></footer>
 
+<script>MAP.cards()</script>
 <script src="analytics.js"></script>
 <script src="engine.js"></script>
 <script src="app.js"></script>
@@ -325,35 +332,11 @@ input[type=range]:hover::-webkit-slider-thumb,input[type=range]:active::-webkit-
 <script src="lessons.js"></script>
 <script src="story.js"></script>
 <script src="course.js"></script>
-<script src="c-maths.js"></script>
-<script src="c-micro.js"></script>
-<script src="c-games.js"></script>
-<script src="c-macro.js"></script>
-<script src="c-metrics.js"></script>
-<script src="c-maths2.js"></script>
-<script src="c-micro2.js"></script>
-<script src="c-macro2.js"></script>
-<script src="c-metrics2.js"></script>
-<script src="c-finance.js"></script>
-<script src="c-world.js"></script>
-<script src="c-public.js"></script>
-<script src="c-behave.js"></script>
-<script src="c-industry.js"></script>
-<script src="c-banks.js"></script>
-<script src="c-green.js"></script>
-<script src="c-history.js"></script>
-<script src="c-cities.js"></script>
-<script src="c-politics.js"></script>
-<script src="c-design.js"></script>
-<script src="c-complex.js"></script>
-<script src="c-finance2.js"></script><script src="c-behave2.js"></script><script src="c-world2.js"></script><script src="c-public2.js"></script><script src="c-tools.js"></script><script src="art.js"></script>
-<script src="art-maths.js"></script>
-<script src="art-metrics.js"></script>
-<script src="art-world.js"></script>
-<script src="art-new.js"></script><script src="art-more.js"></script><script src="art-map1.js"></script><script src="art-map2.js"></script>
-<script src="campus.js"></script>
+<script src="art.js"></script>
+<script src="art-map1.js"></script>
+<script src="art-map2.js"></script>
 <script src="atlas.js"></script>
 <script src="scenery.js"></script>
-<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js" onload="COURSE.typeset(document.body)"></script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js" onload="COURSE.typeset?.(document.body)"></script>
 </body>
 </html>

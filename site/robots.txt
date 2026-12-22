@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://economics-atlas.timb.dev/sitemap.xml

@@ -1,4 +1,4 @@
-/* The mainland: the illustrated front page of the higher level. One railway winds past sixteen landmarks, one for each course
+/* The mainland: the illustrated front page of the courses. One railway winds past sixteen landmarks, one for each course
    (MARKS), each on its own ground (FIELD). Rows hold 4 on wide screens, 3 or 4 on tablets, 2 on phones; short rows are shared out so that no stop is left alone.
    COURSE.campus(host, { tracks: [[id, name, colour, lessons, finished]], go(id) }) fills host; call it again to redraw. */
 if (typeof document !== 'undefined') {
