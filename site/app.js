@@ -14,15 +14,11 @@ const fail = m => { $('err').hidden = false; $('err').textContent = m; };
 const rgb = (name, el = document.body) => { const s = document.createElement('span'); s.style.color = `var(${name})`; el.append(s); const c = getComputedStyle(s).color.match(/[\d.]+/g).slice(0, 3).map(Number); s.remove(); return c; };
 const mix = (a, b, t) => a.map((v, i) => v + (b[i] - v) * t);
 
-const source = fetch('engine.js').then(q => { if (!q.ok) throw Error(q.status); return q.text(); }).then(t => URL.createObjectURL(new Blob([t], { type: 'text/javascript' }))).catch(() => 'engine.js');
 const work = handlers => {
-  let w = null; const wait = [];
-  source.then(url => {
-    w = new Worker(url); w.onmessage = e => handlers[e.data.type]?.(e.data);
-    w.onerror = e => fail('A solver stopped: ' + (e.message || 'the background worker could not start') + '. Reload the page to try again.');
-    wait.splice(0).forEach(m => w.postMessage(m));
-  }).catch(() => fail('This browser blocked the background solvers, so the simulations cannot run.'));
-  return { postMessage: m => w ? w.postMessage(m) : wait.push(m) };
+  let w; try { w = new Worker('engine.js'); } catch { fail('This browser blocked the background solvers, so the simulations cannot run.'); return { postMessage() {} }; }
+  w.onmessage = e => handlers[e.data.type]?.(e.data);
+  w.onerror = e => fail('A solver stopped: ' + (e.message || 'the background worker could not start') + '. Reload the page to try again.');
+  return w;
 };
 /* Heavy work starts when its lesson comes near the screen, not all at once on load. */
 const near = (id, fn) => { const o = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)) { o.disconnect(); fn(); } }, { rootMargin: '600px' }); o.observe($(id)); };
